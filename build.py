@@ -313,7 +313,25 @@ def index_page():
       </ul>
       <a class="btn btn--solid" href="tel:{TEL}">Call to arrange</a>
     </div>
-    <div class="shot reveal"><div class="shot__img" data-photo="waiting.jpg"></div></div>
+    <div class="shot reveal"><div class="shot__img" data-photo="shop-counter.jpg"></div></div>
+  </div>
+</section>
+
+<section class="section" id="inside">
+  <div class="wrap">
+    <header class="sec-head reveal"><p class="kicker">Inside the shop</p><h2>Garage walls, real character.</h2><p>Step inside and you will notice the signs. Vintage oil cans, racing cars and enamel badges cover the walls, because this is a shop run by people who love cars.</p></header>
+    <div class="gal reveal">
+      <figure class="gal__a"><div class="shot__img" data-photo="shop-door.jpg"></div></figure>
+      <figure class="gal__b"><div class="shot__img" data-photo="shop-wall.jpg"></div></figure>
+      <figure class="gal__c"><div class="shot__img" data-photo="shop-wheels.jpg"></div></figure>
+    </div>
+    <div class="signs reveal" aria-hidden="true">
+      <div class="sign sign--round"><span>Metro</span><b>Brake &amp; Tire</b><i>Westland, MI</i></div>
+      <div class="sign sign--tin"><span>Walk-ins</span><b>Welcome</b></div>
+      <div class="sign sign--shield"><span>Honest</span><b>Estimates</b></div>
+      <div class="sign sign--round sign--alt"><span>Brakes</span><b>&amp; Tires</b><i>Done right</i></div>
+      <div class="sign sign--tin sign--y"><span>Early</span><b>Drop-off</b></div>
+    </div>
   </div>
 </section>
 
