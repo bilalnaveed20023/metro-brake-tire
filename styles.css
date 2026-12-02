@@ -360,3 +360,5 @@ html.has-intro .nav{transition-delay:0s}
 .shot__img{aspect-ratio:4/3;background:var(--surface) center/cover no-repeat;border:1px solid var(--line);position:relative;overflow:hidden}
 .shot__img:not(.has-photo)::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 2px,transparent 2px 14px)}
 .shot__img.has-photo{filter:saturate(.9)}
+
+.foot__demo{margin-top:34px;padding-top:20px;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}

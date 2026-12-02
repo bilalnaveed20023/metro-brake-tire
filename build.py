@@ -114,6 +114,7 @@ try{var q=location.search.indexOf('intro')>-1;if((q||!sessionStorage.getItem('mb
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(full)}</title>
 <meta name="description" content="{esc(desc)}">
+<meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0b0b0c">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 {og}
@@ -154,6 +155,7 @@ def foot(extra_js=""):
     <div><p>{ADDR1}<br>{ADDR2}</p><p><a href="tel:{TEL}">{PHONE}</a></p></div>
     <p class="foot__copy">&copy; <span id="yr">2026</span> {NAME}</p>
   </div>
+  <p class="wrap foot__demo">Design preview prepared for {NAME}. Not the official website.</p>
 </footer>
 <a class="callbar" href="tel:{TEL}" aria-label="Call {NAME}">{PH} Call now &middot; {PHONE}</a>
 <script src="config.js"></script>
