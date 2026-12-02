@@ -12,7 +12,7 @@ BASE = "https://bilalnaveed20023.github.io/metro-brake-tire/"
 
 PH = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>'
 MARK = '''<svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="20" cy="20" r="5" fill="currentColor"/><g fill="currentColor"><circle cx="20" cy="9.5" r="1.9"/><circle cx="29.1" cy="14.75" r="1.9"/><circle cx="29.1" cy="25.25" r="1.9"/><circle cx="20" cy="30.5" r="1.9"/><circle cx="10.9" cy="25.25" r="1.9"/><circle cx="10.9" cy="14.75" r="1.9"/></g></svg>'''
-BRAND = f'<a class="brand" href="index.html" aria-label="{NAME} home">{MARK}<span class="brand__name">Metro <b>Brake</b> &amp; Tire</span></a>'
+BRAND = f'<a class="brand" href="index.html" aria-label="{NAME} home"><img src="assets/logo.jpg" alt="{NAME}" width="150" height="150"></a>'
 
 SERVICES = [
  dict(slug="brake-service", img="brake-service", q="brakes", name="Brake Service", title="Brake Repair in Westland, MI",
@@ -116,7 +116,7 @@ try{var q=location.search.indexOf('intro')>-1;if((q||!sessionStorage.getItem('mb
 <meta name="description" content="{esc(desc)}">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0b0b0c">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.png" type="image/png">
 {og}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -259,7 +259,7 @@ def index_page():
             ("What do you work on?", "Brakes, tires, oil changes, diagnostics, suspension, batteries and lights, and more. Call if you do not see what you need."),
             ("Will I get a price first?", "Yes. You get the estimate before any work begins.")]
     page = head("Brakes, Tires & Auto Repair in Westland, MI", desc, "", f'<script type="application/ld+json">{ld}</script>', intro=True) + '<body>\n' + f'''
-<div class="intro" aria-hidden="true"><div class="intro__in"><div class="intro__logo brand">{MARK}<span class="brand__name">Metro <b>Brake</b> &amp; Tire</span></div><span class="intro__line"></span></div></div>
+<div class="intro" aria-hidden="true"><div class="intro__in"><div class="intro__logo brand"><img src="assets/logo.jpg" alt="" width="150" height="150"></div><span class="intro__line"></span></div></div>
 ''' + nav(False) + f'''
 <section class="hero" id="top">
   <div class="hero__bg" aria-hidden="true">
