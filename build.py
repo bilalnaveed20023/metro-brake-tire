@@ -195,13 +195,14 @@ FINDER = f'''<div class="finder" data-finder>
     <label>Rim<select name="d" required>{opts(range(13,25),"Rim")}</select></label>
     <button class="btn btn--solid" type="submit">Find tires</button>
   </form>
-  <form class="finder__form" data-pane="vehicle" hidden>
-    <label>Year<input name="y" placeholder="2019" inputmode="numeric" maxlength="4" required></label>
-    <label>Make<input name="m" placeholder="Ford" required></label>
-    <label>Model<input name="mo" placeholder="F-150" required></label>
+  <form class="finder__form finder__form--v" data-pane="vehicle" hidden>
+    <label>Vehicle type<select name="vt" required><option value="">Choose one</option><option value="car">Car or sedan</option><option value="suv">Crossover or SUV</option><option value="truck">Pickup truck</option></select></label>
+    <label>Year<input name="y" placeholder="2019" inputmode="numeric" maxlength="4"></label>
+    <label>Make<input name="m" placeholder="Ford"></label>
+    <label>Model<input name="mo" placeholder="F-150"></label>
     <button class="btn btn--solid" type="submit">Find tires</button>
   </form>
-  <p class="finder__hint">We will confirm fit and price, then have them ready. Size is printed on the tire sidewall, like <b>225/65R17</b>.</p>
+  <p class="finder__hint">Size is printed on your tire sidewall, like <b>225/65R17</b>. We always confirm fit and price before ordering.</p>
 </div>'''
 
 def faq_html(faqs):
@@ -508,8 +509,11 @@ def tires_page():
         t, c = classify(n)
         br = "Kelly" if n.startswith(("Kelly","Safari")) else "Cooper" if n.startswith(("Discoverer","Cobra","Evolution")) else "Goodyear"
         rows.append((br, n[6:] if n.startswith("Kelly ") else n, t, c, DESC[t]))
+    SIZES = json.loads((ROOT / "data" / "sizes.json").read_text())
+    IDS = {slug(l.split("|")[0]): l.strip().split("|")[1].split("_")[-1] for l in open(ROOT / "data" / "catalog.txt")}
     def card(br, n, t, c, d):
-        return f'<article class="prod" data-cats="{c}" data-name="{(br+" "+n).lower()}"><div class="prod__img"><img src="assets/photos/tires/{slug(n)}.webp" alt="{br} {n} tire" width="520" height="390" loading="lazy"><span class="prod__tag">{t}</span></div><div class="prod__body"><p class="prod__brand">{br}</p><h3>{n}</h3><p>{d}</p><a class="card__more" href="index.html?service=tires&amp;model={(br+" "+n).replace(" ","+").replace("&","%26")}#quote">Ask about sizes &rarr;</a></div></article>'
+        sz = " " + SIZES.get(IDS.get(slug(n), ""), "") + " "
+        return f'<article class="prod" data-cats="{c}" data-name="{(br+" "+n).lower()}" data-sizes="{sz}"><div class="prod__img"><img src="assets/photos/tires/{slug(n)}.webp" alt="{br} {n} tire" width="520" height="390" loading="lazy"><span class="prod__tag">{t}</span></div><div class="prod__body"><p class="prod__brand">{br}</p><h3>{n}</h3><p>{d}</p><a class="card__more" href="index.html?service=tires&amp;model={(br+" "+n).replace(" ","+").replace("&","%26")}#quote">Inquire &rarr;</a></div></article>'
     prods = "\n".join(card(*r) for r in rows)
     NTIRES = len(rows)
     types = "\n".join(f'<a class="ttype reveal" href="index.html?service=tires&amp;type={t.lower().replace(" ","-")}#quote"><span class="ttype__no">0{i}</span><h3>{t}</h3><p>{d}</p><small>Best for: {f}</small><span class="card__more">Get a quote &rarr;</span></a>' for i,(t,d,f) in enumerate(TYPES,1))
@@ -530,6 +534,7 @@ def tires_page():
 <section class="section" id="lineup">
   <div class="wrap">
     <header class="sec-head reveal"><p class="kicker">The lineup</p><h2>Shop the full Goodyear family.</h2><p>Browse {NTIRES} Goodyear, Cooper and Kelly tires. Search by name or filter by type, then ask us about your size and price.</p></header>
+    <div class="results" id="results" hidden><p id="resultsText"></p><a class="results__clear" href="tires.html#lineup">Clear</a></div>
     <div class="finder-bar reveal"><input id="tsearch" type="search" placeholder="Search tires, like Assurance or DuraTrac" aria-label="Search tires"></div>
     <div class="chips reveal" role="group" aria-label="Filter tires">{chips}</div>
     <div class="prods" id="prods">{prods}</div>

@@ -61,10 +61,10 @@ document.querySelectorAll('[data-finder]').forEach((f) => {
   f.querySelectorAll('form').forEach((form) => form.addEventListener('submit', (e) => {
     e.preventDefault();
     const d = new FormData(form);
-    const q = new URLSearchParams({ service: 'tires' });
-    if (form.dataset.pane === 'size') q.set('size', d.get('w') + '/' + d.get('r') + 'R' + d.get('d'));
-    else q.set('vehicle', [d.get('y'), d.get('m'), d.get('mo')].join(' '));
-    location.href = 'index.html?' + q.toString() + '#quote';
+    const q2 = new URLSearchParams();
+    if (form.dataset.pane === 'size') { q2.set('w', d.get('w')); q2.set('r', d.get('r')); q2.set('d', d.get('d')); }
+    else { q2.set('vt', d.get('vt')); const v = [d.get('y'), d.get('m'), d.get('mo')].filter(Boolean).join(' '); if (v) q2.set('v', v); }
+    location.href = 'tires.html?' + q2.toString() + '#lineup';
   }));
 });
 
@@ -74,9 +74,15 @@ document.querySelectorAll('[data-finder]').forEach((f) => {
   const cards = [...grid.querySelectorAll('.prod')]; const chips = document.querySelectorAll('[data-f]');
   const q = document.getElementById('tsearch'); const more = document.getElementById('pmore'); const count = document.getElementById('pcount');
   const STEP = 24; let f = 'all', shown = STEP;
+  const P = new URLSearchParams(location.search);
+  const size = P.get('w') && P.get('r') && P.get('d') ? [P.get('w'), P.get('r'), P.get('d')].join('.') : '';
+  const vt = P.get('vt') || ''; const vtext = P.get('v') || '';
+  const VT = { car: (c) => c.includes('car') || c.includes('performance'), suv: (c) => c.includes('truck') || c.includes('all-season'), truck: (c) => c.includes('truck') };
+  const results = document.getElementById('results'); const rtext = document.getElementById('resultsText');
   function render() {
     const term = (q.value || '').trim().toLowerCase();
-    const match = cards.filter((c) => (f === 'all' || c.dataset.cats.split(' ').includes(f)) && (!term || c.dataset.name.includes(term)));
+    const match = cards.filter((c) => (f === 'all' || c.dataset.cats.split(' ').includes(f)) && (!term || c.dataset.name.includes(term))
+      && (!size || c.dataset.sizes.includes(' ' + size + ' ')) && (!vt || !VT[vt] || VT[vt](c.dataset.cats.split(' '))));
     cards.forEach((c) => { c.hidden = true; });
     match.slice(0, shown).forEach((c) => { c.hidden = false; });
     more.hidden = match.length <= shown;
@@ -85,5 +91,10 @@ document.querySelectorAll('[data-finder]').forEach((f) => {
   chips.forEach((c) => c.addEventListener('click', () => { f = c.dataset.f; shown = STEP; chips.forEach((x) => x.classList.toggle('is-on', x === c)); render(); }));
   q.addEventListener('input', () => { shown = STEP; render(); });
   more.addEventListener('click', () => { shown += STEP; render(); });
+  if (size || vt) {
+    results.hidden = false;
+    rtext.textContent = size ? 'Showing tires available in ' + P.get('w') + '/' + P.get('r') + 'R' + P.get('d') + '.' : 'Showing tires for a ' + ({ car: 'car or sedan', suv: 'crossover or SUV', truck: 'pickup truck' }[vt] || 'vehicle') + (vtext ? ' (' + vtext + ')' : '') + '. We will confirm the exact size for your vehicle.';
+    cards.forEach((c) => { const a = c.querySelector('a.card__more'); const u = new URL(a.href, location.href); if (size) u.searchParams.set('size', P.get('w') + '/' + P.get('r') + 'R' + P.get('d')); if (vtext) u.searchParams.set('vehicle', vtext); a.href = u.pathname.split('/').pop() + u.search + u.hash; });
+  }
   render();
 })();

@@ -131,13 +131,14 @@ try{var q=location.search.indexOf('intro')>-1;if((q||!sessionStorage.getItem('mb
     <label>Rim<select name="d" required><option value="">Rim</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option><option>19</option><option>20</option><option>21</option><option>22</option><option>23</option><option>24</option></select></label>
     <button class="btn btn--solid" type="submit">Find tires</button>
   </form>
-  <form class="finder__form" data-pane="vehicle" hidden>
-    <label>Year<input name="y" placeholder="2019" inputmode="numeric" maxlength="4" required></label>
-    <label>Make<input name="m" placeholder="Ford" required></label>
-    <label>Model<input name="mo" placeholder="F-150" required></label>
+  <form class="finder__form finder__form--v" data-pane="vehicle" hidden>
+    <label>Vehicle type<select name="vt" required><option value="">Choose one</option><option value="car">Car or sedan</option><option value="suv">Crossover or SUV</option><option value="truck">Pickup truck</option></select></label>
+    <label>Year<input name="y" placeholder="2019" inputmode="numeric" maxlength="4"></label>
+    <label>Make<input name="m" placeholder="Ford"></label>
+    <label>Model<input name="mo" placeholder="F-150"></label>
     <button class="btn btn--solid" type="submit">Find tires</button>
   </form>
-  <p class="finder__hint">We will confirm fit and price, then have them ready. Size is printed on the tire sidewall, like <b>225/65R17</b>.</p>
+  <p class="finder__hint">Size is printed on your tire sidewall, like <b>225/65R17</b>. We always confirm fit and price before ordering.</p>
 </div></div>
   </div>
 </section>
