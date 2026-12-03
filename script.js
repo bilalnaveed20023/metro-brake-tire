@@ -68,11 +68,22 @@ document.querySelectorAll('[data-finder]').forEach((f) => {
   }));
 });
 
-// Tire lineup filter
+// Tire lineup: filter, search, show more
 (() => {
-  const chips = document.querySelectorAll('[data-f]'); const cards = document.querySelectorAll('.prod');
-  chips.forEach((c) => c.addEventListener('click', () => {
-    chips.forEach((x) => x.classList.toggle('is-on', x === c));
-    cards.forEach((p) => { p.hidden = c.dataset.f !== 'all' && !p.dataset.cats.split(' ').includes(c.dataset.f); });
-  }));
+  const grid = document.getElementById('prods'); if (!grid) return;
+  const cards = [...grid.querySelectorAll('.prod')]; const chips = document.querySelectorAll('[data-f]');
+  const q = document.getElementById('tsearch'); const more = document.getElementById('pmore'); const count = document.getElementById('pcount');
+  const STEP = 24; let f = 'all', shown = STEP;
+  function render() {
+    const term = (q.value || '').trim().toLowerCase();
+    const match = cards.filter((c) => (f === 'all' || c.dataset.cats.split(' ').includes(f)) && (!term || c.dataset.name.includes(term)));
+    cards.forEach((c) => { c.hidden = true; });
+    match.slice(0, shown).forEach((c) => { c.hidden = false; });
+    more.hidden = match.length <= shown;
+    count.textContent = match.length ? 'Showing ' + Math.min(shown, match.length) + ' of ' + match.length + ' tires' : 'No tires match. Call us, we can probably still get it.';
+  }
+  chips.forEach((c) => c.addEventListener('click', () => { f = c.dataset.f; shown = STEP; chips.forEach((x) => x.classList.toggle('is-on', x === c)); render(); }));
+  q.addEventListener('input', () => { shown = STEP; render(); });
+  more.addEventListener('click', () => { shown += STEP; render(); });
+  render();
 })();

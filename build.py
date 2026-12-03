@@ -484,10 +484,32 @@ def tires_page():
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in TIRE_FAQS]})
     chips = "".join(f'<button type="button" class="chip{" is-on" if k=="all" else ""}" data-f="{k}">{l}</button>' for k,l in CHIPS)
     import re as _re
-    def pimg(br, n):
-        s = _re.sub(r"[^a-z0-9]+", "-", n.lower().replace("+", " plus ").replace("with kevlar", "").replace("g/t", "gt")).strip("-")
-        return s
-    prods = "\n".join(f'<article class="prod" data-cats="{c}"><div class="prod__img"><img src="assets/photos/tires/{pimg(br, n)}.webp" alt="{br} {n} tire" width="450" height="300" loading="lazy"><span class="prod__tag">{t}</span></div><div class="prod__body"><p class="prod__brand">{br}</p><h3>{n}</h3><p>{d}</p><a class="card__more" href="index.html?service=tires&amp;model={(br+" "+n).replace(" ","+").replace("&","%26")}#quote">Ask about sizes &rarr;</a></div></article>' for br,n,t,c,d in PRODUCTS)
+    def slug(n): return _re.sub(r"[^a-z0-9]+", "-", n.lower().replace("+", " plus ").replace("with kevlar", "").replace("g/t", "gt")).strip("-")
+    def classify(n):
+        l = " " + n.lower() + " "
+        if "trailer" in l: return "Trailer", "trailer"
+        if any(k in l for k in ["ultra grip","wintercommand","winter access","snow claw"]):
+            return "Winter", "winter" + (" truck" if any(k in l for k in [" suv"," lt","discoverer","endeavor"]) else " car")
+        if any(k in l for k in [" at "," at-lt"," at/s"," at(","duratrac","trailrunner"," rt "," rt-"," m/t"," mt "," mt\n","boulder","stronghold","rugged trek","road+trail","s/t maxx","stt pro","evolution","fierce","all-terrain"," at\u00a0"]) or l.rstrip().endswith(" at") or l.rstrip().endswith(" mt") or " at (" in l:
+            return "All-terrain", "truck all-terrain"
+        if any(k in l for k in ["wrangler","discoverer","solarus ht","stratus ht","fortera","endeavor"," srx"]):
+            return "Highway", "truck all-season"
+        if any(k in l for k in ["eagle f1","supercar","supersport","exhilarate","rs-a","gt ii","zeon","cobra","edge sport","eagle sport"]):
+            return "Performance", "performance" + (" all-season" if "all" in l and "season" in l or "all-season" in l else "")
+        return "All-season", "all-season car"
+    DESC = {"All-season":"Everyday all-season traction for cars and crossovers.","Winter":"Winter traction for snow, slush and cold pavement.","Performance":"Sport-minded grip and handling.","Highway":"Comfortable on-road tire for trucks and SUVs.","All-terrain":"Tread built for pavement, gravel and trails.","Trailer":"Heavy-duty tire for trailers."}
+    cur = {slug(n): (br, n, t, c, d) for br, n, t, c, d in PRODUCTS}
+    rows = list(cur.values())
+    for line in open(ROOT / "data" / "catalog.txt"):
+        n, _ = line.strip().split("|")
+        if slug(n) in cur: continue
+        t, c = classify(n)
+        br = "Kelly" if n.startswith(("Kelly","Safari")) else "Cooper" if n.startswith(("Discoverer","Cobra","Evolution")) else "Goodyear"
+        rows.append((br, n[6:] if n.startswith("Kelly ") else n, t, c, DESC[t]))
+    def card(br, n, t, c, d):
+        return f'<article class="prod" data-cats="{c}" data-name="{(br+" "+n).lower()}"><div class="prod__img"><img src="assets/photos/tires/{slug(n)}.webp" alt="{br} {n} tire" width="520" height="390" loading="lazy"><span class="prod__tag">{t}</span></div><div class="prod__body"><p class="prod__brand">{br}</p><h3>{n}</h3><p>{d}</p><a class="card__more" href="index.html?service=tires&amp;model={(br+" "+n).replace(" ","+").replace("&","%26")}#quote">Ask about sizes &rarr;</a></div></article>'
+    prods = "\n".join(card(*r) for r in rows)
+    NTIRES = len(rows)
     types = "\n".join(f'<a class="ttype reveal" href="index.html?service=tires&amp;type={t.lower().replace(" ","-")}#quote"><span class="ttype__no">0{i}</span><h3>{t}</h3><p>{d}</p><small>Best for: {f}</small><span class="card__more">Get a quote &rarr;</span></a>' for i,(t,d,f) in enumerate(TYPES,1))
     parts = "".join(f'<div><b>{a}</b><span>{c}</span></div>' for a,c in SIZE_PARTS)
     svc = "".join(f"<li>{x}</li>" for x in TIRE_SERVICES)
@@ -505,10 +527,13 @@ def tires_page():
 
 <section class="section" id="lineup">
   <div class="wrap">
-    <header class="sec-head reveal"><p class="kicker">The lineup</p><h2>Shop the full Goodyear family.</h2><p>We carry Goodyear tires, plus Cooper and Kelly. Pick a type, find a tire you like, and we will confirm your size and price.</p></header>
+    <header class="sec-head reveal"><p class="kicker">The lineup</p><h2>Shop the full Goodyear family.</h2><p>Browse {NTIRES} Goodyear, Cooper and Kelly tires. Search by name or filter by type, then ask us about your size and price.</p></header>
+    <div class="finder-bar reveal"><input id="tsearch" type="search" placeholder="Search tires, like Assurance or DuraTrac" aria-label="Search tires"></div>
     <div class="chips reveal" role="group" aria-label="Filter tires">{chips}</div>
     <div class="prods" id="prods">{prods}</div>
-    <p class="prods__note reveal">This is a sample of popular lines. Do not see yours? Call us, we can get the whole Goodyear range.</p>
+    <p class="prods__count" id="pcount" aria-live="polite"></p>
+    <div class="prods__more"><button type="button" class="btn btn--ghost" id="pmore">Show more tires</button></div>
+    <p class="prods__note reveal">Do not see yours? Call us, we can get the whole Goodyear range.</p>
   </div>
 </section>
 

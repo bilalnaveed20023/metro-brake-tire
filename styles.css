@@ -495,3 +495,10 @@ html.has-intro .intro{background:#0b1d45}
 .prod__img{background:radial-gradient(70% 70% at 50% 45%,#fff,#e6ecf6);aspect-ratio:4/3}
 .prod__img img{object-fit:contain;padding:18px 18px 12px;filter:drop-shadow(0 12px 14px rgba(11,29,69,.22))}
 .prod__img .prod__tag{z-index:1}
+
+.finder-bar{margin-bottom:18px}
+.finder-bar input{width:100%;max-width:520px;height:52px;padding:0 16px;border:1px solid var(--line2);font:inherit;background:#fff;color:#0b1d45}
+.prods__count{margin-top:22px;color:#58658a;font-size:.95rem}
+.prods__more{margin-top:16px}.prods__more[hidden]{display:none}
+.prods__more .btn{color:#0b1d45;border-color:#0b1d45}
+.prods__more .btn:hover{background:#0b1d45;color:#fff}
