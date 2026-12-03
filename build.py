@@ -136,6 +136,7 @@ def nav(sub):
     {BRAND}
     <nav class="nav__links" aria-label="Primary">
       <a href="{p}#services">Services</a>
+      <a href="tires.html">Tires</a>
       <a href="{p}#dropoff">Drop-off</a>
       <a href="{p}#why">Why Us</a>
       <a href="{p}#faq">FAQ</a>
@@ -178,6 +179,30 @@ def cta(slug=None):
   </div>
 </section>
 '''
+
+
+def opts(vals, ph):
+    return f'<option value="">{ph}</option>' + "".join(f'<option>{v}</option>' for v in vals)
+
+FINDER = f'''<div class="finder" data-finder>
+  <div class="finder__tabs" role="tablist">
+    <button type="button" class="is-on" data-tab="size" role="tab">Shop by size</button>
+    <button type="button" data-tab="vehicle" role="tab">Shop by vehicle</button>
+  </div>
+  <form class="finder__form" data-pane="size">
+    <label>Width<select name="w" required>{opts([155,165,175,185,195,205,215,225,235,245,255,265,275,285,295,305,315,325,335],"Width")}</select></label>
+    <label>Ratio<select name="r" required>{opts([25,30,35,40,45,50,55,60,65,70,75,80,85],"Ratio")}</select></label>
+    <label>Rim<select name="d" required>{opts(range(13,25),"Rim")}</select></label>
+    <button class="btn btn--solid" type="submit">Find tires</button>
+  </form>
+  <form class="finder__form" data-pane="vehicle" hidden>
+    <label>Year<input name="y" placeholder="2019" inputmode="numeric" maxlength="4" required></label>
+    <label>Make<input name="m" placeholder="Ford" required></label>
+    <label>Model<input name="mo" placeholder="F-150" required></label>
+    <button class="btn btn--solid" type="submit">Find tires</button>
+  </form>
+  <p class="finder__hint">We will confirm fit and price, then have them ready. Size is printed on the tire sidewall, like <b>225/65R17</b>.</p>
+</div>'''
 
 def faq_html(faqs):
     return "\n".join(f"<details{' open' if i == 0 else ''}><summary>{q}</summary><p>{a}</p></details>" for i, (q, a) in enumerate(faqs))
@@ -299,6 +324,18 @@ def index_page():
   </div>
 </section>
 
+<section class="section tband" id="tires">
+  <div class="wrap tband__in">
+    <div class="reveal">
+      <p class="kicker">Tire shop</p>
+      <h2>Need new tires? Start here.</h2>
+      <p>Pick your size or your vehicle. We confirm fit and price, then install them the same day when we can.</p>
+      <a class="card__more tband__more" href="tires.html">See all tires &rarr;</a>
+    </div>
+    <div class="reveal">{FINDER}</div>
+  </div>
+</section>
+
 <section class="section section--alt" id="dropoff">
   <div class="wrap split">
     <div class="split__text reveal">
@@ -406,6 +443,81 @@ def index_page():
 ''' + foot('<script src="form.js"></script>')
     (ROOT / "index.html").write_text(page)
 
+
+TYPES = [('All-season', 'Year-round grip for daily commuting, with a smooth, quiet ride.', 'Most cars, crossovers and minivans'), ('Winter and snow', 'Soft rubber and deep sipes for ice, slush and Michigan cold.', 'Anyone who drives through winter'), ('Performance', 'Sharper steering and stronger cornering for spirited driving.', 'Sedans, coupes and sports cars'), ('Truck and SUV', 'Load-rated tires built for towing, hauling and daily driving.', 'Pickups, SUVs and vans'), ('All-terrain', 'Tough sidewalls and aggressive tread for gravel, dirt and mud.', 'Off-road and work trucks'), ('Trailer and light truck', 'Tires for trailers, work vans and heavier loads.', 'Contractors and fleet vehicles')]
+SIZE_PARTS = [("225","Width in millimeters"),("65","Sidewall height as a percent of width"),("R17","Radial build, fits a 17-inch wheel")]
+TIRE_SERVICES = ["Mounting and balancing","Tire installation, new set or single","Tire rotation","Flat repair and patching","Tire pressure monitor (TPMS) service","Wheel alignment","Seasonal tire swap","Tire pressure and tread check"]
+TIRE_FAQS = [("Do I have to buy tires from you to get them installed?","Call and ask. We will tell you what we can do for tires you bring in."),
+("How do I find my tire size?","Look at the sidewall of your current tire. You will see a code like 225/65R17. The door jamb sticker on the driver side also lists it."),
+("Do you do flat repairs?","Yes. Pull in and we will check whether the tire can be safely patched."),
+("How long does a tire install take?","Often within the hour for a full set when we have them. Call ahead for the exact wait."),
+("Should I replace all four tires?","Not always, but tread depth should match closely, especially on all-wheel-drive. We will tell you honestly what your car needs.")]
+
+def tires_page():
+    desc = "Tires in Westland, MI: all-season, winter, performance, truck and SUV. Find your size, then call Metro Brake & Tire at 734-999-5595."
+    fq = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in TIRE_FAQS]})
+    types = "\n".join(f'<a class="ttype reveal" href="index.html?service=tires&amp;type={t.lower().replace(" ","-")}#quote"><span class="ttype__no">0{i}</span><h3>{t}</h3><p>{d}</p><small>Best for: {f}</small><span class="card__more">Get a quote &rarr;</span></a>' for i,(t,d,f) in enumerate(TYPES,1))
+    parts = "".join(f'<div><b>{a}</b><span>{c}</span></div>' for a,c in SIZE_PARTS)
+    svc = "".join(f"<li>{x}</li>" for x in TIRE_SERVICES)
+    page = head("Tires in Westland, MI", desc, "tires.html", f'<script type="application/ld+json">{fq}</script>') + '<body class="sub">\n' + nav(True) + f'''
+<section class="thero">
+  <div class="thero__photo" aria-hidden="true"></div>
+  <div class="wrap thero__in">
+    <p class="crumbs"><a href="index.html">Home</a> / Tires</p>
+    <p class="kicker">Tire shop &middot; Westland, MI</p>
+    <h1>Find the right tires for <em>your ride.</em></h1>
+    <p class="lede">New tires, installed right here. Tell us your size or your vehicle and we will get you a straight price.</p>
+    {FINDER}
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <header class="sec-head reveal"><p class="kicker">Shop by type</p><h2>The right tire for how you drive.</h2></header>
+    <div class="ttypes">{types}</div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="wrap split">
+    <div class="split__text reveal">
+      <p class="kicker">Brands</p>
+      <h2>Name brands, fitted properly.</h2>
+      <p>We work with trusted tire makers, including Goodyear and Cooper, and can source other brands on request. Tell us your budget and we will show you good, better and best options.</p>
+      <div class="brands"><span>Goodyear</span><span>Cooper</span><span>And more on request</span></div>
+      <a class="btn btn--solid" href="tel:{TEL}">{PH} Ask what is in stock</a>
+    </div>
+    <div class="shot reveal"><div class="shot__img" data-photo="shop-counter.jpg"></div></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap split">
+    <div class="split__text reveal">
+      <p class="kicker">Installed right</p>
+      <h2>Every tire job includes the details.</h2>
+      <p>Buying the tire is half the job. Here is what we handle so it drives right from the first mile.</p>
+      <ul class="ticks">{svc}</ul>
+    </div>
+    <div class="sizeguide reveal">
+      <h3>How to read your tire size</h3>
+      <p class="sizeguide__code">225 / 65 R17</p>
+      <div class="sizeguide__parts">{parts}</div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="wrap faq">
+    <div class="reveal"><p class="kicker">Questions</p><h2>Tires: common questions.</h2></div>
+    <div class="faq__list reveal">{faq_html(TIRE_FAQS)}</div>
+  </div>
+</section>
+''' + cta("tires") + foot()
+    (ROOT / "tires.html").write_text(page)
+
 for s in SERVICES: service_page(s)
+tires_page()
 index_page()
 print("built index +", len(SERVICES), "service pages")

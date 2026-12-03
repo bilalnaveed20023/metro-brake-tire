@@ -40,6 +40,7 @@ try{var q=location.search.indexOf('intro')>-1;if((q||!sessionStorage.getItem('mb
     <a class="brand" href="index.html" aria-label="Metro Brake & Tire home"><img src="assets/logo.jpg" alt="Metro Brake & Tire" width="150" height="150"></a>
     <nav class="nav__links" aria-label="Primary">
       <a href="#services">Services</a>
+      <a href="tires.html">Tires</a>
       <a href="#dropoff">Drop-off</a>
       <a href="#why">Why Us</a>
       <a href="#faq">FAQ</a>
@@ -90,6 +91,36 @@ try{var q=location.search.indexOf('intro')>-1;if((q||!sessionStorage.getItem('mb
 <a class="card reveal" href="suspension.html"><div class="card__media"><img src="assets/photos/services/suspension.jpg" alt="" width="800" height="520" loading="lazy"><span class="card__no">05</span></div><div class="card__body"><h3>Suspension</h3><p>Clunks, bounce and uneven tire wear. We inspect your suspension and fix what is worn out.</p><span class="card__more">Learn more &rarr;</span></div></a>
 <a class="card reveal" href="battery-lights.html"><div class="card__media"><img src="assets/photos/services/battery-lights.jpg" alt="" width="800" height="520" loading="lazy"><span class="card__no">06</span></div><div class="card__body"><h3>Battery & Lights</h3><p>Battery testing and replacement, plus lights. Stop in when your car is slow to start or a bulb is out.</p><span class="card__more">Learn more &rarr;</span></div></a>
     </div>
+  </div>
+</section>
+
+<section class="section tband" id="tires">
+  <div class="wrap tband__in">
+    <div class="reveal">
+      <p class="kicker">Tire shop</p>
+      <h2>Need new tires? Start here.</h2>
+      <p>Pick your size or your vehicle. We confirm fit and price, then install them the same day when we can.</p>
+      <a class="card__more tband__more" href="tires.html">See all tires &rarr;</a>
+    </div>
+    <div class="reveal"><div class="finder" data-finder>
+  <div class="finder__tabs" role="tablist">
+    <button type="button" class="is-on" data-tab="size" role="tab">Shop by size</button>
+    <button type="button" data-tab="vehicle" role="tab">Shop by vehicle</button>
+  </div>
+  <form class="finder__form" data-pane="size">
+    <label>Width<select name="w" required><option value="">Width</option><option>155</option><option>165</option><option>175</option><option>185</option><option>195</option><option>205</option><option>215</option><option>225</option><option>235</option><option>245</option><option>255</option><option>265</option><option>275</option><option>285</option><option>295</option><option>305</option><option>315</option><option>325</option><option>335</option></select></label>
+    <label>Ratio<select name="r" required><option value="">Ratio</option><option>25</option><option>30</option><option>35</option><option>40</option><option>45</option><option>50</option><option>55</option><option>60</option><option>65</option><option>70</option><option>75</option><option>80</option><option>85</option></select></label>
+    <label>Rim<select name="d" required><option value="">Rim</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option><option>19</option><option>20</option><option>21</option><option>22</option><option>23</option><option>24</option></select></label>
+    <button class="btn btn--solid" type="submit">Find tires</button>
+  </form>
+  <form class="finder__form" data-pane="vehicle" hidden>
+    <label>Year<input name="y" placeholder="2019" inputmode="numeric" maxlength="4" required></label>
+    <label>Make<input name="m" placeholder="Ford" required></label>
+    <label>Model<input name="mo" placeholder="F-150" required></label>
+    <button class="btn btn--solid" type="submit">Find tires</button>
+  </form>
+  <p class="finder__hint">We will confirm fit and price, then have them ready. Size is printed on the tire sidewall, like <b>225/65R17</b>.</p>
+</div></div>
   </div>
 </section>
 

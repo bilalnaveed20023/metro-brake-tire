@@ -51,3 +51,19 @@ if (location.hash.length > 1) {
   addEventListener('scroll', update, { passive: true });
   update();
 })();
+
+// Tire finder: hand the size/vehicle to the quote form
+document.querySelectorAll('[data-finder]').forEach((f) => {
+  f.querySelectorAll('[data-tab]').forEach((t) => t.addEventListener('click', () => {
+    f.querySelectorAll('[data-tab]').forEach((x) => x.classList.toggle('is-on', x === t));
+    f.querySelectorAll('[data-pane]').forEach((p) => { p.hidden = p.dataset.pane !== t.dataset.tab; });
+  }));
+  f.querySelectorAll('form').forEach((form) => form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = new FormData(form);
+    const q = new URLSearchParams({ service: 'tires' });
+    if (form.dataset.pane === 'size') q.set('size', d.get('w') + '/' + d.get('r') + 'R' + d.get('d'));
+    else q.set('vehicle', [d.get('y'), d.get('m'), d.get('mo')].join(' '));
+    location.href = 'index.html?' + q.toString() + '#quote';
+  }));
+});
