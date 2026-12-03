@@ -483,7 +483,12 @@ def tires_page():
     fq = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in TIRE_FAQS]})
     chips = "".join(f'<button type="button" class="chip{" is-on" if k=="all" else ""}" data-f="{k}">{l}</button>' for k,l in CHIPS)
-    prods = "\n".join(f'<article class="prod" data-cats="{c}"><p class="prod__brand">{br}</p><h3>{n}</h3><span class="prod__tag">{t}</span><p>{d}</p><a class="card__more" href="index.html?service=tires&amp;model={(br+" "+n).replace(" ","+").replace("&","%26")}#quote">Ask about sizes &rarr;</a></article>' for br,n,t,c,d in PRODUCTS)
+    NIMG = {"all-season":3,"performance":3,"highway":2,"all-terrain":4,"winter":3,"trailer":1}
+    cnt = {}
+    def pimg(t):
+        k = t.lower(); cnt[k] = cnt.get(k, 0) + 1
+        return f"{k}-{(cnt[k]-1) % NIMG[k] + 1}"
+    prods = "\n".join(f'<article class="prod" data-cats="{c}"><div class="prod__img"><img src="assets/photos/tires/{pimg(t)}.jpg" alt="" width="450" height="300" loading="lazy"><span class="prod__tag">{t}</span></div><div class="prod__body"><p class="prod__brand">{br}</p><h3>{n}</h3><p>{d}</p><a class="card__more" href="index.html?service=tires&amp;model={(br+" "+n).replace(" ","+").replace("&","%26")}#quote">Ask about sizes &rarr;</a></div></article>' for br,n,t,c,d in PRODUCTS)
     types = "\n".join(f'<a class="ttype reveal" href="index.html?service=tires&amp;type={t.lower().replace(" ","-")}#quote"><span class="ttype__no">0{i}</span><h3>{t}</h3><p>{d}</p><small>Best for: {f}</small><span class="card__more">Get a quote &rarr;</span></a>' for i,(t,d,f) in enumerate(TYPES,1))
     parts = "".join(f'<div><b>{a}</b><span>{c}</span></div>' for a,c in SIZE_PARTS)
     svc = "".join(f"<li>{x}</li>" for x in TIRE_SERVICES)
