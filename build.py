@@ -136,8 +136,8 @@ def nav(sub):
     {BRAND}
     <nav class="nav__links" aria-label="Primary">
       <a href="{p}#services">Services</a>
-      <a href="tires.html">Tires</a>
       <a href="{p}#dropoff">Drop-off</a>
+      <a href="tires.html">Tires</a>
       <a href="{p}#why">Why Us</a>
       <a href="{p}#faq">FAQ</a>
       <a href="{p}#visit">Visit</a>
@@ -324,18 +324,6 @@ def index_page():
   </div>
 </section>
 
-<section class="section tband" id="tires">
-  <div class="wrap tband__in">
-    <div class="reveal">
-      <p class="kicker">Tire shop</p>
-      <h2>Need new tires? Start here.</h2>
-      <p>Pick your size or your vehicle. We confirm fit and price, then install them the same day when we can.</p>
-      <a class="card__more tband__more" href="tires.html">See all tires &rarr;</a>
-    </div>
-    <div class="reveal">{FINDER}</div>
-  </div>
-</section>
-
 <section class="section section--alt" id="dropoff">
   <div class="wrap split">
     <div class="split__text reveal">
@@ -354,19 +342,33 @@ def index_page():
   </div>
 </section>
 
-<section class="section" id="inside">
-  <div class="wrap">
-    <header class="sec-head reveal"><p class="kicker">Inside the shop</p><h2>Garage walls, real character.</h2><p>Step inside and you will notice the signs. Vintage oil cans, racing cars and enamel badges cover the walls, because this is a shop run by people who love cars.</p></header>
-    <div class="gal gal--one reveal">
-      <figure><div class="shot__img" data-photo="shop-wall.jpg"></div></figure>
+<section class="section tband" id="tires">
+  <div class="wrap tband__in">
+    <div class="reveal">
+      <p class="kicker">Tire shop</p>
+      <h2>Need new tires? Start here.</h2>
+      <p>Pick your size or your vehicle. We confirm fit and price, then install them the same day when we can.</p>
+      <a class="card__more tband__more" href="tires.html">See all tires &rarr;</a>
     </div>
-    <div class="signs reveal" aria-hidden="true">
-      <div class="sign sign--round"><span>Metro</span><b>Brake &amp; Tire</b><i>Westland, MI</i></div>
-      <div class="sign sign--tin"><span>Walk-ins</span><b>Welcome</b></div>
-      <div class="sign sign--shield"><span>Honest</span><b>Estimates</b></div>
-      <div class="sign sign--round sign--alt"><span>Brakes</span><b>&amp; Tires</b><i>Done right</i></div>
-      <div class="sign sign--tin sign--y"><span>Early</span><b>Drop-off</b></div>
+    <div class="reveal">{FINDER}</div>
+  </div>
+</section>
+
+<section class="section section--alt" id="inside">
+  <div class="wrap inside">
+    <div class="inside__text reveal">
+      <p class="kicker">Inside the shop</p>
+      <h2>Garage walls, real character.</h2>
+      <p>Step inside and you will notice the signs. Vintage oil cans, racing cars and enamel badges cover the walls, because this is a shop run by people who love cars.</p>
+      <div class="signs" aria-hidden="true">
+        <div class="sign sign--round"><span>Metro</span><b>Brake &amp; Tire</b><i>Westland, MI</i></div>
+        <div class="sign sign--tin"><span>Walk-ins</span><b>Welcome</b></div>
+        <div class="sign sign--shield"><span>Honest</span><b>Estimates</b></div>
+        <div class="sign sign--round sign--alt"><span>Brakes</span><b>&amp; Tires</b><i>Done right</i></div>
+        <div class="sign sign--tin sign--y"><span>Early</span><b>Drop-off</b></div>
+      </div>
     </div>
+    <figure class="inside__photo reveal"><div class="shot__img" data-photo="shop-wall.jpg"></div></figure>
   </div>
 </section>
 
