@@ -67,3 +67,12 @@ document.querySelectorAll('[data-finder]').forEach((f) => {
     location.href = 'index.html?' + q.toString() + '#quote';
   }));
 });
+
+// Tire lineup filter
+(() => {
+  const chips = document.querySelectorAll('[data-f]'); const cards = document.querySelectorAll('.prod');
+  chips.forEach((c) => c.addEventListener('click', () => {
+    chips.forEach((x) => x.classList.toggle('is-on', x === c));
+    cards.forEach((p) => { p.hidden = c.dataset.f !== 'all' && !p.dataset.cats.split(' ').includes(c.dataset.f); });
+  }));
+})();

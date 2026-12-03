@@ -444,6 +444,31 @@ def index_page():
     (ROOT / "index.html").write_text(page)
 
 
+
+PRODUCTS = [
+ # brand, line, tag, cats, blurb
+ ("Goodyear","Assurance WeatherReady 2","All-season","all-season car",  "Built to adapt as the weather changes, with all-season traction for wet, dry and wintry roads."),
+ ("Goodyear","Assurance ComfortDrive","All-season","all-season car",    "A smooth, quiet, comfortable ride with all-season traction in dry, wet and snowy conditions."),
+ ("Goodyear","Assurance All-Season","All-season","all-season car",       "A trusted everyday classic with dependable all-season traction."),
+ ("Goodyear","Eagle F1 Asymmetric 6","Performance","performance all-season","Ultra-high-performance grip and confident handling for drivers who want more from the road."),
+ ("Goodyear","Eagle Sport All-Season","Performance","performance all-season","Responsive handling and strong grip in wet and dry conditions, in an all-season tire."),
+ ("Goodyear","Eagle F1 SuperCar 3","Performance","performance",           "Made for performance enthusiasts who want the best in dry handling."),
+ ("Goodyear","Wrangler Steadfast HT","Highway","truck all-season",       "Comfortable highway tire for trucks and SUVs, with deeper, wider grooves for grip."),
+ ("Goodyear","Wrangler DuraTrac RT","All-terrain","truck all-terrain",   "Weather-tested, terrain-ready tread for pavement, gravel, mud and snow."),
+ ("Goodyear","Wrangler All-Terrain Adventure with Kevlar","All-terrain","truck all-terrain","Kevlar-reinforced construction for tougher sidewalls on all-terrain adventures."),
+ ("Goodyear","Ultra Grip Performance+","Winter","winter car",            "Winter handling and stopping on snow and ice for cars and crossovers."),
+ ("Goodyear","Ultra Grip Performance+ SUV","Winter","winter truck",      "Winter traction and control for SUVs and crossovers."),
+ ("Goodyear","WinterCommand","Winter","winter car truck",                "Stronger grip and enhanced snow braking when the roads turn bad."),
+ ("Goodyear","Endurance Trailer","Trailer","trailer",                    "Reliable, heavy-duty tires for trailers and big hauling jobs."),
+ ("Cooper","Discoverer Stronghold AT","All-terrain","truck all-terrain", "Tough all-terrain tire for trucks and SUVs that work hard."),
+ ("Cooper","Discoverer Rugged Trek","All-terrain","truck all-terrain",   "Rugged all-terrain tread for trucks and SUVs on and off the road."),
+ ("Cooper","Discoverer HT3","Highway","truck all-season",                "Highway-terrain tire for trucks and SUVs focused on everyday comfort and mileage."),
+ ("Cooper","Discoverer Snow Claw","Winter","winter truck",               "Winter tire for trucks and SUVs that need grip in snow."),
+ ("Cooper","Cobra Radial G/T","Performance","performance",              "Classic raised-white-letter muscle-car tire."),
+ ("Kelly","Safari AT","All-terrain","truck all-terrain",                 "Value-minded all-terrain tire for pickups and SUVs."),
+]
+CHIPS = [("all","All tires"),("all-season","All-season"),("winter","Winter"),("performance","Performance"),("truck","Truck and SUV"),("all-terrain","All-terrain"),("trailer","Trailer")]
+
 TYPES = [('All-season', 'Year-round grip for daily commuting, with a smooth, quiet ride.', 'Most cars, crossovers and minivans'), ('Winter and snow', 'Soft rubber and deep sipes for ice, slush and Michigan cold.', 'Anyone who drives through winter'), ('Performance', 'Sharper steering and stronger cornering for spirited driving.', 'Sedans, coupes and sports cars'), ('Truck and SUV', 'Load-rated tires built for towing, hauling and daily driving.', 'Pickups, SUVs and vans'), ('All-terrain', 'Tough sidewalls and aggressive tread for gravel, dirt and mud.', 'Off-road and work trucks'), ('Trailer and light truck', 'Tires for trailers, work vans and heavier loads.', 'Contractors and fleet vehicles')]
 SIZE_PARTS = [("225","Width in millimeters"),("65","Sidewall height as a percent of width"),("R17","Radial build, fits a 17-inch wheel")]
 TIRE_SERVICES = ["Mounting and balancing","Tire installation, new set or single","Tire rotation","Flat repair and patching","Tire pressure monitor (TPMS) service","Wheel alignment","Seasonal tire swap","Tire pressure and tread check"]
@@ -457,6 +482,8 @@ def tires_page():
     desc = "Tires in Westland, MI: all-season, winter, performance, truck and SUV. Find your size, then call Metro Brake & Tire at 734-999-5595."
     fq = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in TIRE_FAQS]})
+    chips = "".join(f'<button type="button" class="chip{" is-on" if k=="all" else ""}" data-f="{k}">{l}</button>' for k,l in CHIPS)
+    prods = "\n".join(f'<article class="prod" data-cats="{c}"><p class="prod__brand">{br}</p><h3>{n}</h3><span class="prod__tag">{t}</span><p>{d}</p><a class="card__more" href="index.html?service=tires&amp;model={(br+" "+n).replace(" ","+").replace("&","%26")}#quote">Ask about sizes &rarr;</a></article>' for br,n,t,c,d in PRODUCTS)
     types = "\n".join(f'<a class="ttype reveal" href="index.html?service=tires&amp;type={t.lower().replace(" ","-")}#quote"><span class="ttype__no">0{i}</span><h3>{t}</h3><p>{d}</p><small>Best for: {f}</small><span class="card__more">Get a quote &rarr;</span></a>' for i,(t,d,f) in enumerate(TYPES,1))
     parts = "".join(f'<div><b>{a}</b><span>{c}</span></div>' for a,c in SIZE_PARTS)
     svc = "".join(f"<li>{x}</li>" for x in TIRE_SERVICES)
@@ -467,15 +494,17 @@ def tires_page():
     <p class="crumbs"><a href="index.html">Home</a> / Tires</p>
     <p class="kicker">Tire shop &middot; Westland, MI</p>
     <h1>Find the right tires for <em>your ride.</em></h1>
-    <p class="lede">New tires, installed right here. Tell us your size or your vehicle and we will get you a straight price.</p>
+    <p class="lede">The full Goodyear lineup, installed right here. Browse the tires below or tell us your size and we will get you a straight price.</p>
     {FINDER}
   </div>
 </section>
 
-<section class="section">
+<section class="section" id="lineup">
   <div class="wrap">
-    <header class="sec-head reveal"><p class="kicker">Shop by type</p><h2>The right tire for how you drive.</h2></header>
-    <div class="ttypes">{types}</div>
+    <header class="sec-head reveal"><p class="kicker">The lineup</p><h2>Shop the full Goodyear family.</h2><p>We carry Goodyear tires, plus Cooper and Kelly. Pick a type, find a tire you like, and we will confirm your size and price.</p></header>
+    <div class="chips reveal" role="group" aria-label="Filter tires">{chips}</div>
+    <div class="prods" id="prods">{prods}</div>
+    <p class="prods__note reveal">This is a sample of popular lines. Do not see yours? Call us, we can get the whole Goodyear range.</p>
   </div>
 </section>
 
@@ -484,8 +513,8 @@ def tires_page():
     <div class="split__text reveal">
       <p class="kicker">Brands</p>
       <h2>Name brands, fitted properly.</h2>
-      <p>We work with trusted tire makers, including Goodyear and Cooper, and can source other brands on request. Tell us your budget and we will show you good, better and best options.</p>
-      <div class="brands"><span>Goodyear</span><span>Cooper</span><span>And more on request</span></div>
+      <p>Goodyear, Cooper and Kelly tires, fitted by people who know them. Tell us your budget and how you drive, and we will show you good, better and best options.</p>
+      <div class="brands"><span>Goodyear</span><span>Cooper</span><span>Kelly</span></div>
       <a class="btn btn--solid" href="tel:{TEL}">{PH} Ask what is in stock</a>
     </div>
     <div class="shot reveal"><div class="shot__img" data-photo="shop-counter.jpg"></div></div>

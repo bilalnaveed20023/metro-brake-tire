@@ -21,6 +21,8 @@
   if (qs.get('vehicle') && form.vehicle) form.vehicle.value = qs.get('vehicle');
   if (qs.get('type') && form.message && !form.message.value) form.message.value = 'Interested in ' + qs.get('type').replace(/-/g, ' ') + ' tires.';
 
+  if (qs.get('model') && form.message) form.message.value = 'Interested in ' + qs.get('model') + ' tires. Vehicle and tire size: ';
+
   const say = (t, err) => { note.textContent = t; note.classList.toggle('is-err', !!err); };
 
   function renderFiles() {
