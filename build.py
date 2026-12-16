@@ -491,11 +491,12 @@ def tires_page():
     def classify(n):
         l = " " + n.lower() + " "
         if "trailer" in l: return "Trailer", "trailer"
-        if any(k in l for k in ["alpin","x-ice"]): return "Winter", "winter car"
-        if any(k in l for k in ["t/a ko","mud-terrain","trail-terrain","hd-terrain"," a/t2"]): return "All-terrain", "truck all-terrain"
-        if any(k in l for k in ["ltx","latitude tour","advantage control ht"]): return "Highway", "truck all-season"
-        if any(k in l for k in ["pilot sport","g-force","super sport","radial t/a","elite-force"]):
-            return "Performance", "performance" + (" all-season" if "all-season" in l or "a/s" in l or "comp-2" in l else "")
+        if any(k in l for k in ["alpin","x-ice","arctic","iceguard","viking","winter"]):
+            return "Winter", "winter" + (" truck" if any(k in l for k in ["suv","grabber"," lt"]) else " car")
+        if any(k in l for k in ["t/a ko","mud-terrain","trail-terrain","hd-terrain"," a/t2"," a/t4"," a/t "," a/tx"," a/tsport","grabber apt","grabber x3","x-at","x-mt"," m/t","terraincontact a/t"," a/t g"]): return "All-terrain", "truck all-terrain"
+        if any(k in l for k in ["ltx","latitude tour","advantage control ht","h/t","grabber hts","grabber hd","geolandar cv","geolandar x-cv","parada","crosscontact"]): return "Highway", "truck all-season"
+        if any(k in l for k in ["pilot sport","g-force","super sport","radial t/a","elite-force","advan","g-max","extremecontact"]):
+            return "Performance", "performance" + (" all-season" if "all-season" in l or "a/s" in l or "comp-2" in l or "dws" in l or "as07" in l else "")
         if any(k in l for k in ["ultra grip","wintercommand","winter access","snow claw"]):
             return "Winter", "winter" + (" truck" if any(k in l for k in [" suv"," lt","discoverer","endeavor"]) else " car")
         if any(k in l for k in [" at "," at-lt"," at/s"," at(","duratrac","trailrunner"," rt "," rt-"," m/t"," mt "," mt\n","boulder","stronghold","rugged trek","road+trail","s/t maxx","stt pro","evolution","fierce","all-terrain"," at\u00a0"]) or l.rstrip().endswith(" at") or l.rstrip().endswith(" mt") or " at (" in l:
@@ -538,14 +539,14 @@ def tires_page():
     <p class="crumbs"><a href="index.html">Home</a> / Tires</p>
     <p class="kicker">Tire shop &middot; Westland, MI</p>
     <h1>Find the right tires for <em>your ride.</em></h1>
-    <p class="lede">Goodyear, Michelin, BFGoodrich and more, installed right here. Browse the tires below or tell us your size and we will get you a straight price.</p>
+    <p class="lede">Goodyear, Michelin, Continental, Yokohama and more, installed right here. Browse the tires below or tell us your size and we will get you a straight price.</p>
     {FINDER}
   </div>
 </section>
 
 <section class="section" id="lineup">
   <div class="wrap">
-    <header class="sec-head reveal"><p class="kicker">The lineup</p><h2>Shop the lineup.</h2><p>Browse {NTIRES} Goodyear, Michelin, BFGoodrich, Cooper and Kelly tires. Search by name or filter by type, then ask us about your size and price.</p></header>
+    <header class="sec-head reveal"><p class="kicker">The lineup</p><h2>Shop the lineup.</h2><p>Browse {NTIRES} tires from Goodyear, Michelin, BFGoodrich, Continental, Yokohama, General, Cooper and Kelly. Search by name or filter by type, then ask us about your size and price.</p></header>
     <div class="results" id="results" hidden><p id="resultsText"></p><a class="results__clear" href="tires.html#lineup">Clear</a></div>
     <div class="finder-bar reveal"><input id="tsearch" type="search" placeholder="Search tires, like Assurance or DuraTrac" aria-label="Search tires"></div>
     <div class="chips reveal" role="group" aria-label="Filter tires">{chips}</div>
@@ -561,8 +562,8 @@ def tires_page():
     <div class="split__text reveal">
       <p class="kicker">Brands</p>
       <h2>Name brands, fitted properly.</h2>
-      <p>Goodyear, Michelin, BFGoodrich, Cooper and Kelly tires, fitted by people who know them. Tell us your budget and how you drive, and we will show you good, better and best options.</p>
-      <div class="brands"><span>Goodyear</span><span>Michelin</span><span>BFGoodrich</span><span>Cooper</span><span>Kelly</span></div>
+      <p>Goodyear, Michelin, BFGoodrich, Continental, Yokohama, General, Cooper and Kelly tires, fitted by people who know them. Tell us your budget and how you drive, and we will show you good, better and best options.</p>
+      <div class="brands"><span>Goodyear</span><span>Michelin</span><span>BFGoodrich</span><span>Continental</span><span>Yokohama</span><span>General</span><span>Cooper</span><span>Kelly</span></div>
       <a class="btn btn--solid" href="tel:{TEL}">{PH} Ask what is in stock</a>
     </div>
     <div class="shot reveal"><div class="shot__img" data-photo="shop-counter.jpg"></div></div>

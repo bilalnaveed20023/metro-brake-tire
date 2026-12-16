@@ -93,7 +93,7 @@ document.querySelectorAll('[data-finder]').forEach((f) => {
   more.addEventListener('click', () => { shown += STEP; render(); });
   if (size || vt) {
     results.hidden = false;
-    rtext.textContent = size ? 'Showing tires available in ' + P.get('w') + '/' + P.get('r') + 'R' + P.get('d') + '.' : 'Showing tires for a ' + ({ car: 'car or sedan', suv: 'crossover or SUV', truck: 'pickup truck' }[vt] || 'vehicle') + (vtext ? ' (' + vtext + ')' : '') + '. We will confirm the exact size for your vehicle.';
+    rtext.textContent = size ? 'Showing tires available in ' + P.get('w') + '/' + P.get('r') + 'R' + P.get('d') + '. Continental, Yokohama and General sizes are confirmed by phone, so call us if you want those too.' : 'Showing tires for a ' + ({ car: 'car or sedan', suv: 'crossover or SUV', truck: 'pickup truck' }[vt] || 'vehicle') + (vtext ? ' (' + vtext + ')' : '') + '. We will confirm the exact size for your vehicle.';
     cards.forEach((c) => { const a = c.querySelector('a.card__more'); const u = new URL(a.href, location.href); if (size) u.searchParams.set('size', P.get('w') + '/' + P.get('r') + 'R' + P.get('d')); if (vtext) u.searchParams.set('vehicle', vtext); a.href = u.pathname.split('/').pop() + u.search + u.hash; });
   }
   render();
