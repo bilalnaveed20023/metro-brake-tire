@@ -491,6 +491,11 @@ def tires_page():
     def classify(n):
         l = " " + n.lower() + " "
         if "trailer" in l: return "Trailer", "trailer"
+        if any(k in l for k in ["alpin","x-ice"]): return "Winter", "winter car"
+        if any(k in l for k in ["t/a ko","mud-terrain","trail-terrain","hd-terrain"," a/t2"]): return "All-terrain", "truck all-terrain"
+        if any(k in l for k in ["ltx","latitude tour","advantage control ht"]): return "Highway", "truck all-season"
+        if any(k in l for k in ["pilot sport","g-force","super sport","radial t/a","elite-force"]):
+            return "Performance", "performance" + (" all-season" if "all-season" in l or "a/s" in l or "comp-2" in l else "")
         if any(k in l for k in ["ultra grip","wintercommand","winter access","snow claw"]):
             return "Winter", "winter" + (" truck" if any(k in l for k in [" suv"," lt","discoverer","endeavor"]) else " car")
         if any(k in l for k in [" at "," at-lt"," at/s"," at(","duratrac","trailrunner"," rt "," rt-"," m/t"," mt "," mt\n","boulder","stronghold","rugged trek","road+trail","s/t maxx","stt pro","evolution","fierce","all-terrain"," at\u00a0"]) or l.rstrip().endswith(" at") or l.rstrip().endswith(" mt") or " at (" in l:
@@ -509,11 +514,18 @@ def tires_page():
         t, c = classify(n)
         br = "Kelly" if n.startswith(("Kelly","Safari")) else "Cooper" if n.startswith(("Discoverer","Cobra","Evolution")) else "Goodyear"
         rows.append((br, n[6:] if n.startswith("Kelly ") else n, t, c, DESC[t]))
+    X = {}
+    for e in json.loads((ROOT / "data" / "catalog2.json").read_text()):
+        t, c = classify(e["brand"] + " " + e["name"] if False else e["name"])
+        rows.append((e["brand"], e["name"], t, c, DESC[t]))
+        X[slug(e["brand"] + " " + e["name"])] = " ".join(e["sizes"])
     SIZES = json.loads((ROOT / "data" / "sizes.json").read_text())
     IDS = {slug(l.split("|")[0]): l.strip().split("|")[1].split("_")[-1] for l in open(ROOT / "data" / "catalog.txt")}
     def card(br, n, t, c, d):
-        sz = " " + SIZES.get(IDS.get(slug(n), ""), "") + " "
-        return f'<article class="prod" data-cats="{c}" data-name="{(br+" "+n).lower()}" data-sizes="{sz}"><div class="prod__img"><img src="assets/photos/tires/{slug(n)}.webp" alt="{br} {n} tire" width="520" height="390" loading="lazy"><span class="prod__tag">{t}</span></div><div class="prod__body"><p class="prod__brand">{br}</p><h3>{n}</h3><p>{d}</p><a class="card__more" href="index.html?service=tires&amp;model={(br+" "+n).replace(" ","+").replace("&","%26")}#quote">Inquire &rarr;</a></div></article>'
+        key = slug(br + " " + n)
+        sz = " " + (X[key] if key in X else SIZES.get(IDS.get(slug(n), ""), "")) + " "
+        img = key if key in X else slug(n) if (ROOT / "assets/photos/tires" / (slug(n) + ".webp")).exists() else key
+        return f'<article class="prod" data-cats="{c}" data-name="{(br+" "+n).lower()}" data-sizes="{sz}"><div class="prod__img"><img src="assets/photos/tires/{img}.webp" alt="{br} {n} tire" width="520" height="390" loading="lazy"><span class="prod__tag">{t}</span></div><div class="prod__body"><p class="prod__brand">{br}</p><h3>{n}</h3><p>{d}</p><a class="card__more" href="index.html?service=tires&amp;model={(br+" "+n).replace(" ","+").replace("&","%26")}#quote">Inquire &rarr;</a></div></article>'
     prods = "\n".join(card(*r) for r in rows)
     NTIRES = len(rows)
     types = "\n".join(f'<a class="ttype reveal" href="index.html?service=tires&amp;type={t.lower().replace(" ","-")}#quote"><span class="ttype__no">0{i}</span><h3>{t}</h3><p>{d}</p><small>Best for: {f}</small><span class="card__more">Get a quote &rarr;</span></a>' for i,(t,d,f) in enumerate(TYPES,1))
@@ -526,21 +538,21 @@ def tires_page():
     <p class="crumbs"><a href="index.html">Home</a> / Tires</p>
     <p class="kicker">Tire shop &middot; Westland, MI</p>
     <h1>Find the right tires for <em>your ride.</em></h1>
-    <p class="lede">The full Goodyear lineup, installed right here. Browse the tires below or tell us your size and we will get you a straight price.</p>
+    <p class="lede">Goodyear, Michelin, BFGoodrich and more, installed right here. Browse the tires below or tell us your size and we will get you a straight price.</p>
     {FINDER}
   </div>
 </section>
 
 <section class="section" id="lineup">
   <div class="wrap">
-    <header class="sec-head reveal"><p class="kicker">The lineup</p><h2>Shop the full Goodyear family.</h2><p>Browse {NTIRES} Goodyear, Cooper and Kelly tires. Search by name or filter by type, then ask us about your size and price.</p></header>
+    <header class="sec-head reveal"><p class="kicker">The lineup</p><h2>Shop the lineup.</h2><p>Browse {NTIRES} Goodyear, Michelin, BFGoodrich, Cooper and Kelly tires. Search by name or filter by type, then ask us about your size and price.</p></header>
     <div class="results" id="results" hidden><p id="resultsText"></p><a class="results__clear" href="tires.html#lineup">Clear</a></div>
     <div class="finder-bar reveal"><input id="tsearch" type="search" placeholder="Search tires, like Assurance or DuraTrac" aria-label="Search tires"></div>
     <div class="chips reveal" role="group" aria-label="Filter tires">{chips}</div>
     <div class="prods" id="prods">{prods}</div>
     <p class="prods__count" id="pcount" aria-live="polite"></p>
     <div class="prods__more"><button type="button" class="btn btn--ghost" id="pmore">Show more tires</button></div>
-    <p class="prods__note reveal">Do not see yours? Call us, we can get the whole Goodyear range.</p>
+    <p class="prods__note reveal">Do not see yours? Call us, we can order most tires from the major brands.</p>
   </div>
 </section>
 
@@ -549,8 +561,8 @@ def tires_page():
     <div class="split__text reveal">
       <p class="kicker">Brands</p>
       <h2>Name brands, fitted properly.</h2>
-      <p>Goodyear, Cooper and Kelly tires, fitted by people who know them. Tell us your budget and how you drive, and we will show you good, better and best options.</p>
-      <div class="brands"><span>Goodyear</span><span>Cooper</span><span>Kelly</span></div>
+      <p>Goodyear, Michelin, BFGoodrich, Cooper and Kelly tires, fitted by people who know them. Tell us your budget and how you drive, and we will show you good, better and best options.</p>
+      <div class="brands"><span>Goodyear</span><span>Michelin</span><span>BFGoodrich</span><span>Cooper</span><span>Kelly</span></div>
       <a class="btn btn--solid" href="tel:{TEL}">{PH} Ask what is in stock</a>
     </div>
     <div class="shot reveal"><div class="shot__img" data-photo="shop-counter.jpg"></div></div>
