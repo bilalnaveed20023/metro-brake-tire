@@ -410,7 +410,7 @@ def index_page():
 
 <section class="section section--alt" id="visit">
   <div class="wrap">
-    <header class="sec-head reveal"><p class="kicker">06 / Visit</p><h2>Tell us what your car needs.</h2><p>Call for the fastest answer, or send a message and we will get back to you.</p></header>
+    <header class="sec-head reveal"><p class="kicker">06 / Visit</p><h2>Tell us what your car needs.</h2><p>Call or send a message and we will get back to you.</p></header>
     <div class="visit">
       <div class="visit__info reveal">
         <dl>
@@ -520,6 +520,10 @@ def tires_page():
         t, c = classify(e["brand"] + " " + e["name"] if False else e["name"])
         rows.append((e["brand"], e["name"], t, c, DESC[t]))
         X[slug(e["brand"] + " " + e["name"])] = " ".join(e["sizes"])
+    from itertools import zip_longest
+    _by = {}
+    for r in rows: _by.setdefault(r[0], []).append(r)
+    rows = [r for grp in zip_longest(*_by.values()) for r in grp if r]
     SIZES = json.loads((ROOT / "data" / "sizes.json").read_text())
     IDS = {slug(l.split("|")[0]): l.strip().split("|")[1].split("_")[-1] for l in open(ROOT / "data" / "catalog.txt")}
     def card(br, n, t, c, d):
@@ -546,14 +550,14 @@ def tires_page():
 
 <section class="section" id="lineup">
   <div class="wrap">
-    <header class="sec-head reveal"><p class="kicker">The lineup</p><h2>Shop the lineup.</h2><p>Browse {NTIRES} tires from Goodyear, Michelin, BFGoodrich, Continental, Yokohama, General, Cooper and Kelly. Search by name or filter by type, then ask us about your size and price.</p></header>
+    <header class="sec-head reveal"><p class="kicker">The lineup</p><h2>Shop the lineup.</h2><p>Browse {NTIRES} tires from Goodyear, Michelin, BFGoodrich, Continental, Yokohama, General, Cooper and Kelly. Search by name or filter by type, then ask us about your size and price.</p><p class="prods__display">These are just some of the tires on display. We can get many more, so call or send an inquiry for any tire you do not see here.</p></header>
     <div class="results" id="results" hidden><p id="resultsText"></p><a class="results__clear" href="tires.html#lineup">Clear</a></div>
     <div class="finder-bar reveal"><input id="tsearch" type="search" placeholder="Search tires, like Assurance or DuraTrac" aria-label="Search tires"></div>
     <div class="chips reveal" role="group" aria-label="Filter tires">{chips}</div>
     <div class="prods" id="prods">{prods}</div>
     <p class="prods__count" id="pcount" aria-live="polite"></p>
     <div class="prods__more"><button type="button" class="btn btn--ghost" id="pmore">Show more tires</button></div>
-    <p class="prods__note reveal">Do not see yours? Call us, we can order most tires from the major brands.</p>
+    <p class="prods__note reveal">Do not see yours? These are only the tires on display. Call or send an inquiry and we can get you most tires from the major brands.</p>
   </div>
 </section>
 
